@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Concerns | Astereads</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body class="concern-page">
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <div class="brand">
+                <a href="index.html" class="logo-link">
+                    <img src="Assets/Astereads.png"
+                         alt="Astereads Logo"
+                         class="logo-image">
+                </a>
+            </div>
+
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="index.html" class="nav-button">Home</a>
+                <a href="novels.html" class="nav-button">Novels</a>
+                <a href="author.html" class="nav-button">Become an Author</a>
+                <a href="login.html" class="nav-button">Login/Register</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="concern-main">
+
+        <section class="concern-container">
+
+            <h1>Customer Concerns</h1>
+
+            <p class="concern-intro">
+                Have any questions, suggestions, or concerns?
+                Let us know by filling out the form below.
+            </p>
+
+            <form id="concernForm">
+
+                <div>
+                    <label for="concernName">Full Name</label>
+                    <input type="text"
+                           id="concernName"
+                           name="name"
+                           placeholder="Enter your full name"
+                           required>
+                </div>
+
+                <div>
+                    <label for="concernEmail">Email Address</label>
+                    <input type="email"
+                           id="concernEmail"
+                           name="email"
+                           placeholder="Enter your email address"
+                           required>
+                </div>
+
+                <div>
+                    <label for="concernType">Concern Type</label>
+                    <select id="concernType" name="type" required>
+                        <option value="">Select a concern</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Technical Issue">Technical Issue</option>
+                        <option value="Membership Concern">Membership Concern</option>
+                        <option value="Novel Concern">Novel Concern</option>
+                        <option value="Suggestion">Suggestion</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="concernMessage">Your Message</label>
+                    <textarea id="concernMessage"
+                              name="message"
+                              placeholder="Describe your concern..."
+                              rows="6"
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="concern-submit">
+                    Submit Concern
+                </button>
+
+                <p id="concernStatus"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <h2>About Astereads</h2>
+                <p>
+                    Astereads is an independent project
+                    dedicated to sharing novels written
+                    by authors from around the world.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h2>Contact Us</h2>
+                <p>
+                    <a href="mailto:Astereads@gmail.com">
+                        Astereads@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h2>Customer Service</h2>
+                <p>
+                    Have questions, suggestions, or concerns?
+                    Contact our team!
+                </p>
+                <a href="concern.html" class="customer-button">
+                    Tell Us Your Concern!
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        const concernForm = document.getElementById("concernForm");
+        const concernStatus = document.getElementById("concernStatus");
+
+        concernForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const concern = {
+                name: document.getElementById("concernName").value.trim(),
+                email: document.getElementById("concernEmail").value.trim(),
+                type: document.getElementById("concernType").value,
+                message: document.getElementById("concernMessage").value.trim(),
+                date: new Date().toISOString()
+            };
+
+            try {
+                const savedConcerns = JSON.parse(
+                    localStorage.getItem("astereadsConcerns") || "[]"
+                );
+
+                savedConcerns.push(concern);
+
+                localStorage.setItem(
+                    "astereadsConcerns",
+                    JSON.stringify(savedConcerns)
+                );
+
+                concernStatus.textContent =
+                    "Your concern has been saved successfully!";
+
+                concernStatus.style.color = "#39734a";
+
+                concernForm.reset();
+
+            } catch (error) {
+                concernStatus.textContent =
+                    "Unable to save your concern. Please try again.";
+
+                concernStatus.style.color = "#b42318";
+            }
+        });
+    </script>
+
+</body>
+</html>

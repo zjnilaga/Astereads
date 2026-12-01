@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register | Astereads</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+
+        <div class="brand">
+            <a href="index.html" class="logo-link">
+                <img src="Assets/Astereads.png"
+                     alt="Astereads Logo"
+                     class="logo-image">
+            </a>
+        </div>
+
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="nav-button">Home</a>
+            <a href="novels.html" class="nav-button">Novels</a>
+            <a href="author.html" class="nav-button">Become an Author</a>
+            <a href="login.html" class="nav-button" aria-current="page">Login/Register</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="page">
+
+    <h1>Welcome to Astereads</h1>
+
+    <p>
+        Log in to your account or register to begin
+        your reading journey.
+    </p>
+
+    <section class="login-section">
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+
+            <div>
+                <label for="loginEmail">Email Address:</label>
+                <input type="email"
+                       id="loginEmail"
+                       name="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div>
+                <label for="loginPassword">Password:</label>
+                <input type="password"
+                       id="loginPassword"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <div>
+                <button type="submit">Login</button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section class="register-section">
+
+        <h2>Create an Account</h2>
+
+        <p>
+            New to Astereads? Register to join our community!
+        </p>
+
+        <form id="registerForm">
+
+            <div>
+                <label for="registerName">Full Name:</label>
+                <input type="text"
+                       id="registerName"
+                       name="fullName"
+                       placeholder="Enter your full name"
+                       autocomplete="name"
+                       required>
+            </div>
+
+            <div>
+                <label for="registerUsername">Username:</label>
+                <input type="text"
+                       id="registerUsername"
+                       name="username"
+                       placeholder="Create a username"
+                       autocomplete="username"
+                       minlength="3"
+                       required>
+            </div>
+
+            <div>
+                <label for="registerEmail">Email Address:</label>
+                <input type="email"
+                       id="registerEmail"
+                       name="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div>
+                <label for="registerPassword">Password:</label>
+                <input type="password"
+                       id="registerPassword"
+                       name="password"
+                       placeholder="Create a password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+            </div>
+
+            <div>
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirmPassword"
+                       placeholder="Confirm your password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+            </div>
+
+            <div>
+                <button type="submit">Register</button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h2>About Astereads</h2>
+            <p>
+                This website is an independent project made by
+                3 people from a certain green and gold school.
+                This website is for people who like to read novels
+                and would like to check out novels made by
+                anonymous authors across different parts
+                of the world.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h2>Contact Us</h2>
+            <p>
+                <a href="mailto:Astereads@gmail.com">
+                    Astereads@gmail.com
+                </a>
+            </p>
+            </div>
+
+        <div class="footer-section">
+            <h2>Customer Service</h2>
+            <p>
+                Have questions, suggestions, or concerns?
+                Contact our team!
+            </p>
+            <a href="mailto:Astereads@gmail.com?subject=Astereads%20Customer%20Concern"
+               class="customer-button">
+                Tell Us Your Concern!
+            </a>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

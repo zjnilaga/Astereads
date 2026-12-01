@@ -1,0 +1,1347 @@
+
+:root
+{
+    --navy: #252342;
+    --dark-navy: #17152e;
+    --lavender: #c8b6e2;
+    --purple: #8314db;
+    --light-purple: #d7a0fa;
+    --cream: #f8f5f0;
+    --text: #29263b;
+    --white: #ffffff;
+    --shadow: 0 12px 35px rgba(23, 21, 46, 0.18);
+}
+
+*
+{
+    box-sizing: border-box;
+}
+
+html
+{
+    scroll-behavior: smooth;
+}
+
+body
+{
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: var(--text);
+    line-height: 1.7;
+
+    background-color: var(--dark-navy);
+    background-image: url("../Assets/Background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+nav,
+button,
+input,
+select,
+textarea
+{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+img
+{
+    max-width: 100%;
+    height: auto;
+}
+
+a
+{
+    color: #675394;
+}
+
+a:hover
+{
+    color: var(--purple);
+}
+
+button,
+input,
+textarea,
+select
+{
+    font: inherit;
+}
+
+button
+{
+    cursor: pointer;
+}
+
+.site-header
+{
+    width: 100%;
+    padding: 18px 5%;
+
+    background-color: rgba(23, 21, 46, 0.92);
+}
+
+.header-container
+{
+    width: min(1400px, 100%);
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.brand
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.logo-link
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    background: transparent;
+    border: none;
+}
+
+.logo-image
+{
+    display: block;
+
+    width: clamp(100px, 12vw, 170px);
+    height: auto;
+
+    object-fit: contain;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.website-name
+{
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    color: var(--cream);
+
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: bold;
+}
+
+.site-header .navbar
+{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    flex: 1;
+    gap: 12px;
+
+    background: transparent;
+}
+
+.site-header .nav-button
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 12px 22px;
+
+    background: transparent;
+    color: var(--cream);
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+
+    transition: background 0.25s,
+                color 0.25s,
+                transform 0.25s;
+}
+
+.site-header .nav-button:hover
+{
+    background: var(--lavender);
+    color: var(--navy);
+
+    transform: translateY(-2px);
+}
+
+.site-header .nav-button[aria-current="page"]
+{
+    background: var(--lavender);
+    color: var(--navy);
+}
+
+.site-header .nav-button:last-child
+{
+    background: var(--purple);
+    color: var(--white);
+}
+
+.site-header .nav-button:last-child:hover
+{
+    background: var(--light-purple);
+    color: var(--navy);
+}
+
+.site-header .nav-button:focus-visible
+{
+    outline: 3px solid var(--light-purple);
+    outline-offset: 3px;
+}
+
+main
+{
+    width: min(1240px, 94%);
+    margin: 35px auto 65px;
+
+    padding: clamp(25px, 4vw, 55px);
+
+    background: rgba(248, 245, 240, 0.96);
+    border-radius: 10px;
+
+    box-shadow: var(--shadow);
+
+    flex: 1;
+    min-width: 0;
+}
+
+main:has(.featured-novels),
+main:has(.novel)
+{
+    width: min(1400px, 94%);
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+main h1
+{
+    margin-top: 0;
+
+    color: var(--navy);
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: bold;
+    line-height: 1.15;
+    text-align: center;
+}
+
+main h2
+{
+    color: var(--navy);
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.25;
+}
+
+main h3
+{
+    color: #62528e;
+}
+
+main p
+{
+    font-size: clamp(15px, 1.5vw, 18px);
+}
+
+main:has(.novel) > h1,
+main:has(.novel) > p,
+.featured-novels > h1
+{
+    color: var(--cream);
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.75);
+}
+
+.featured-novels
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(30px, 4vw, 60px);
+
+    width: 100%;
+}
+
+.featured-novels > h1
+{
+    grid-column: 1 / -1;
+
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.novel
+{
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+
+    min-width: 0;
+    margin: 0;
+    padding: 10px 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.novel > a
+{
+    display: block;
+    flex-shrink: 0;
+}
+
+.novel > img,
+.novel > a > img
+{
+    display: block;
+
+    width: clamp(120px, 13vw, 200px);
+    max-width: 100%;
+    height: auto;
+
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+
+    border-radius: 5px;
+
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.25s ease;
+}
+
+.novel > a:hover > img
+{
+    transform: translateY(-5px);
+}
+
+.novel-description,
+.description
+{
+    flex: 1;
+    min-width: 0;
+
+    padding: clamp(18px, 2vw, 30px);
+
+    background: rgba(248, 245, 240, 0.97);
+    border-radius: 8px;
+
+    box-shadow: var(--shadow);
+}
+
+.novel h2
+{
+    margin: 0 0 14px;
+
+    font-size: clamp(21px, 2vw, 30px);
+    line-height: 1.2;
+}
+
+.novel h2 a
+{
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.novel h2 a:hover
+{
+    color: var(--purple);
+}
+
+.novel p
+{
+    margin: 10px 0;
+
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.novel-description > a,
+.description > a,
+.explore-novels > a,
+form button,
+.back-button,
+.site-footer .customer-button
+{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 46px;
+    padding: 12px 23px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: var(--purple);
+    color: var(--white);
+
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+
+    transition: background 0.2s,
+                color 0.2s,
+                transform 0.2s;
+}
+
+.novel-description > a,
+.description > a
+{
+    margin-top: 14px;
+}
+
+.novel-description > a:hover,
+.description > a:hover,
+.explore-novels > a:hover,
+form button:hover,
+.back-button:hover,
+.site-footer .customer-button:hover
+{
+    background: var(--lavender);
+    color: var(--navy);
+
+    transform: translateY(-2px);
+}
+
+.explore-novels
+{
+    margin: clamp(35px, 5vw, 75px) auto 0;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    color: var(--white);
+    background: transparent;
+}
+
+.explore-novels h2
+{
+    color: var(--white);
+    font-size: clamp(28px, 3.6vw, 50px);
+}
+
+.chapter
+{
+    max-width: 780px;
+    margin: 30px auto 0;
+
+    padding: clamp(12px, 3vw, 32px);
+
+    background: var(--white);
+    border-radius: 8px;
+}
+
+.chapter p
+{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: clamp(16px, 1.5vw, 19px);
+    font-weight: normal;
+    line-height: 1.95;
+
+    margin: 0 0 1.5em;
+    overflow-wrap: normal;
+}
+
+main:has(.chapter)
+{
+    max-width: 1000px;
+}
+
+main:has(.chapter) > h2
+{
+    text-align: center;
+}
+
+.reading-header
+{
+    padding: 16px 5%;
+
+    background: rgba(23, 21, 46, 0.92);
+}
+
+.reading-nav
+{
+    display: flex;
+
+    width: min(1240px, 100%);
+    margin: 0 auto;
+}
+
+.reading-header .back-button
+{
+    color: var(--white);
+}
+
+.page:has(.login-section),
+.page:has(#authorForm)
+{
+    text-align: center;
+}
+
+.page:has(.login-section) > p,
+.page:has(#authorForm) > p:not(#authorMessage)
+{
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.page:has(#authorForm) > h2
+{
+    text-align: center;
+}
+
+.login-section,
+.register-section
+{
+    width: min(100%, 580px);
+    margin: 30px auto;
+
+    padding: clamp(22px, 3vw, 40px);
+
+    background: var(--white);
+    border: 1px solid #ece6f4;
+    border-radius: 10px;
+
+    box-shadow: 0 10px 30px rgba(37, 35, 66, 0.07);
+}
+
+.login-section h2,
+.register-section h2
+{
+    text-align: center;
+}
+
+form
+{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    width: min(100%, 650px);
+    margin: 22px auto;
+
+    text-align: left;
+}
+
+form > div
+{
+    min-width: 0;
+}
+
+form label
+{
+    display: block;
+    margin-bottom: 7px;
+
+    font-weight: bold;
+    color: var(--navy);
+}
+
+form input:not([type="checkbox"]),
+form textarea,
+form select
+{
+    display: block;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 14px;
+
+    background: #faf9fc;
+    color: var(--text);
+
+    border: 1px solid #d9d2e3;
+    border-radius: 6px;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus
+{
+    border-color: var(--purple);
+    outline: 2px solid rgba(131, 20, 219, 0.15);
+}
+
+form textarea
+{
+    min-height: 125px;
+    resize: vertical;
+}
+
+form input[type="checkbox"]
+{
+    width: 19px;
+    height: 19px;
+
+    accent-color: var(--purple);
+}
+
+.agreement-section label,
+label[for="authorAgreement"]
+{
+    display: inline;
+    font-weight: normal;
+}
+
+form button
+{
+    width: 100%;
+    cursor: pointer;
+}
+
+#authorMessage
+{
+    text-align: center;
+    font-weight: bold;
+    color: #51417d;
+}
+
+.site-footer
+{
+    display: block;
+
+    width: 100%;
+    padding: clamp(45px, 6vw, 85px) 5%;
+
+    background: rgba(23, 21, 46, 0.97);
+    color: var(--cream);
+}
+
+.site-footer .footer-container
+{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(25px, 4vw, 60px);
+
+    width: min(1240px, 100%);
+    margin: auto;
+
+    align-items: start;
+}
+
+.site-footer .footer-section
+{
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.site-footer .footer-section h2
+{
+    margin: 0 0 20px;
+
+    font-size: clamp(20px, 2vw, 27px);
+    color: var(--lavender);
+}
+
+.site-footer .footer-section p
+{
+    margin: 0 0 15px;
+
+    font-size: 14px;
+    line-height: 1.85;
+
+    color: var(--cream);
+}
+
+.site-footer .footer-section a:not(.customer-button)
+{
+    color: var(--light-purple);
+    overflow-wrap: anywhere;
+}
+
+.site-footer .footer-section .customer-button
+{
+    margin-top: 10px;
+    color: var(--white);
+}
+
+.home-page main
+{
+    width: min(1450px, 94%);
+    margin: 35px auto 80px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.home-page .featured-novels
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px;
+
+    width: 100%;
+}
+
+.home-page .featured-novels > h1
+{
+    grid-column: 1 / -1;
+
+    margin: 35px 0 45px;
+    padding: 0 15px;
+
+    color: var(--cream);
+    font-size: clamp(42px, 6vw, 90px);
+    font-weight: bold;
+    line-height: 1.1;
+    text-align: center;
+
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.home-page .novel
+{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.home-page .novel > a
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    margin: 0;
+}
+
+.home-page .novel > img,
+.home-page .novel > a > img
+{
+    display: block;
+
+    width: min(100%, 340px);
+    height: auto;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+    border-radius: 12px;
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+
+    transition: transform 0.3s ease;
+}
+
+.home-page .novel > a:hover > img
+{
+    transform: translateY(-8px);
+}
+
+.home-page .novel-description,
+.home-page .description
+{
+    width: 100%;
+    margin-top: 25px;
+    padding: clamp(25px, 3vw, 40px);
+
+    background: rgba(248, 245, 240, 0.97);
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.home-page .novel h2
+{
+    margin: 0 0 20px;
+
+    font-size: clamp(25px, 2.6vw, 38px);
+    line-height: 1.2;
+}
+
+.home-page .novel h2 a
+{
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.home-page .novel h2 a:hover
+{
+    color: var(--purple);
+}
+
+.home-page .novel p
+{
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.home-page .novel-description > a,
+.home-page .description > a
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    margin-top: 22px;
+    padding: 13px 30px;
+
+    background: var(--purple);
+    color: var(--white);
+
+    border-radius: 999px;
+
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: background 0.3s,
+                transform 0.3s;
+}
+
+.home-page .novel-description > a:hover,
+.home-page .description > a:hover
+{
+    background: var(--lavender);
+    color: var(--navy);
+
+    transform: translateY(-3px);
+}
+
+.home-page .explore-novels
+{
+    width: 100%;
+    margin: 100px auto 60px;
+    padding: 45px 20px;
+
+    background: transparent;
+    text-align: center;
+    color: var(--white);
+}
+
+.home-page .explore-novels h2
+{
+    margin-bottom: 20px;
+
+    color: var(--white);
+    font-size: clamp(32px, 4vw, 58px);
+}
+
+.home-page .explore-novels p
+{
+    font-size: clamp(16px, 2vw, 21px);
+    color: var(--cream);
+}
+
+.home-page .explore-novels > a
+{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 52px;
+    margin-top: 18px;
+    padding: 14px 35px;
+
+    background: var(--purple);
+    color: var(--white);
+
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.site-footer
+{
+    display: block;
+
+    width: 100%;
+    padding: 45px 5%;
+
+    background: rgba(23, 21, 46, 0.97);
+    color: var(--cream);
+}
+
+.site-footer .footer-container
+{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+
+    width: min(1200px, 100%);
+    margin: 0 auto;
+
+    align-items: start;
+}
+
+.site-footer .footer-section
+{
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.site-footer .footer-section h2
+{
+    margin: 0 0 18px;
+
+    color: var(--lavender);
+    font-size: clamp(20px, 2vw, 26px);
+}
+
+.site-footer .footer-section p
+{
+    margin: 0 0 15px;
+
+    color: var(--cream);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.site-footer .footer-section a:not(.customer-button)
+{
+    color: var(--light-purple);
+    overflow-wrap: anywhere;
+}
+
+.site-footer .footer-section .customer-button
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    margin-top: 10px;
+    padding: 12px 24px;
+
+    background: linear-gradient(
+        90deg,
+        #8314db,
+        #b765f1,
+        #d7a0fa
+    );
+
+    color: var(--white);
+
+    border: 2px solid #a341e3;
+    border-radius: 12px;
+
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+
+    transition: transform 0.3s,
+                box-shadow 0.3s;
+}
+
+.site-footer .footer-section .customer-button:hover
+{
+    color: var(--navy);
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px rgba(131, 20, 219, 0.4);
+}
+
+@media (max-width: 1200px)
+{
+    .featured-novels
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .novel
+    {
+        max-width: 900px;
+        margin-inline: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 900px)
+{
+    .header-container
+    {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .site-header .navbar
+    {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .home-page .featured-novels
+    {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .home-page .novel
+    {
+        max-width: 600px;
+    }
+
+    .site-footer .footer-container
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+}
+
+@media (max-width: 650px)
+{
+    body
+    {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    .site-header
+    {
+        padding: 16px 4%;
+    }
+
+    .logo-image
+    {
+        width: 135px;
+    }
+
+    .site-header .navbar
+    {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .site-header .nav-button
+    {
+        padding: 10px 8px;
+        font-size: 12px;
+        min-height: 45px;
+    }
+
+    main
+    {
+        width: 94%;
+        margin: 22px auto 45px;
+        padding: 20px 16px;
+    }
+
+    main:has(.featured-novels),
+    main:has(.novel)
+    {
+        width: 94%;
+        padding: 0;
+    }
+
+    .featured-novels
+    {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .novel
+    {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .novel > a,
+    .novel > img
+    {
+        width: min(220px, 75%);
+        flex: none;
+        margin-inline: auto;
+    }
+
+    .novel > a > img
+    {
+        width: 100%;
+    }
+
+    .novel-description,
+    .description
+    {
+        width: 100%;
+        padding: 22px 18px;
+    }
+
+    .chapter
+    {
+        padding: 12px;
+    }
+
+    .chapter p
+    {
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .home-page main
+    {
+        width: 94%;
+        margin: 25px auto 50px;
+        padding: 0;
+    }
+
+    .home-page .featured-novels > h1
+    {
+        margin: 20px 0 30px;
+        font-size: clamp(36px, 9vw, 55px);
+    }
+
+    .home-page .novel > img,
+    .home-page .novel > a > img
+    {
+        width: min(260px, 85%);
+    }
+
+    .home-page .novel-description,
+    .home-page .description
+    {
+        padding: 24px 20px;
+    }
+
+    .home-page .explore-novels
+    {
+        margin: 60px auto 35px;
+        padding: 25px 10px;
+    }
+
+    .site-footer
+    {
+        padding: 30px 6%;
+    }
+
+    .site-footer .footer-container
+    {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .site-footer .footer-section .customer-button
+    {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .reading-header
+    {
+        padding: 14px 4%;
+    }
+}
+
+@media (max-width: 350px)
+{
+    .site-header .navbar
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header .nav-button
+    {
+        min-height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    html
+    {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after
+    {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Responsive membership page */
+.membership-page { padding: clamp(20px, 5vw, 60px) 16px; }
+.membership-panel { max-width: 760px; margin: 0 auto; text-align: center; }
+.membership-card { margin: 24px auto; max-width: 520px; padding: clamp(20px, 5vw, 38px); border: 2px solid #d6a15a; border-radius: 18px; background: #fff8eb; color: #171717; box-shadow: 0 12px 28px #0002; text-align: left; }
+.membership-card h2 { color: #161616; }
+.membership-price { font-size: clamp(28px, 5vw, 40px); font-weight: 800; color: #bc661f; }
+.membership-price span { font-size: 15px; font-weight: 400; }
+.membership-card li { margin: 10px 0; }
+.demo-note { font-size: 14px; line-height: 1.6; }
+.membership-card button { display: block; width: 100%; margin: 12px 0; padding: 13px 16px; border: 0; border-radius: 9px; background: #d47724; color: #fff; font-weight: 700; cursor: pointer; }
+.membership-card button:disabled { opacity: .55; cursor: not-allowed; }
+.membership-card .secondary-membership { background: #202020; }
+.membership-return { display: inline-block; margin-top: 12px; color: #884515; font-weight: 700; }
+#membershipStatus { font-weight: 700; }
+@media (max-width: 600px) { .membership-card { padding: 20px; } }
+
+/* Homepage membership hero: other pages are unaffected. */
+.home-page .membership-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 65px);
+    width: min(1200px, 92%);
+    margin: 45px auto 60px;
+    padding: clamp(30px, 5vw, 60px);
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.24),
+        rgba(137, 71, 197, 0.20),
+        rgba(15, 25, 75, 0.24));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 35px rgba(15, 20, 65, 0.15);
+}
+.home-page .membership-hero-copy {
+    min-width: 0;
+    text-align: center;
+}
+.home-page .membership-hero-copy h1,
+.home-page .membership-hero-copy h1 span {
+    background: linear-gradient(110deg,
+        #ffffff 0%,
+        #a855f7 30%,
+        #172554 65%,
+        #d4af37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+.home-page .membership-hero-copy h1 {
+    margin: 0 0 20px;
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 900;
+    line-height: 1.25;
+}
+.home-page .membership-hero-copy h1 span {
+    display: inline;
+}
+.home-page .membership-hero-copy p {
+    max-width: 430px;
+    margin: 0 auto 25px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #172554;
+}
+.home-page .membership-hero-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 160px;
+    padding: 13px 28px;
+    box-sizing: border-box;
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #172554, #30145c);
+    color: #d4af37;
+    -webkit-text-fill-color: #d4af37;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(23, 37, 84, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.home-page .membership-hero-button:hover,
+.home-page .membership-hero-button:focus-visible {
+    background: linear-gradient(135deg, #30145c, #172554);
+    color: #ffd966;
+    -webkit-text-fill-color: #ffd966;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(23, 37, 84, 0.35);
+}
+.home-page .membership-hero-visual {
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.home-page .membership-hero-visual img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(15, 20, 65, 0.20);
+}
+@media (max-width: 900px) {
+    .home-page .membership-hero {
+        gap: 30px;
+        padding: 40px 25px;
+    }
+    .home-page .membership-hero-visual img {
+        height: 270px;
+    }
+}
+@media (max-width: 650px) {
+    .home-page .membership-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        width: 92%;
+        margin: 25px auto 40px;
+        padding: 30px 20px;
+    }
+    .home-page .membership-hero-copy h1 {
+        font-size: clamp(28px, 7vw, 36px);
+    }
+    .home-page .membership-hero-copy p {
+        font-size: 14px;
+    }
+    .home-page .membership-hero-visual img {
+        height: 240px;
+    }
+    .home-page .membership-hero-button {
+        font-size: 14px;
+    }
+}

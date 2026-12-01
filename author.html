@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become an Author | Astereads</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+
+        <div class="brand">
+            <a href="index.html" class="logo-link">
+                <img src="Assets/Astereads.png"
+                     alt="Astereads Logo"
+                     class="logo-image">
+            </a>
+        </div>
+
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="nav-button">Home</a>
+            <a href="novels.html" class="nav-button">Novels</a>
+            <a href="author.html" class="nav-button" aria-current="page">Become an Author</a>
+            <a href="login.html" class="nav-button">Login/Register</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="page">
+
+    <h1>Become an Author</h1>
+
+    <p>
+        Have a story waiting to be told?
+        Join Astereads and share your creativity
+        with readers from around the world!
+    </p>
+
+    <h2>Author Application Form</h2>
+
+    <p>
+        Fill out the form below to apply as an author.
+    </p>
+
+    <form id="authorForm">
+
+        <div>
+            <label for="authorName">Full Name:</label>
+            <input type="text"
+                   id="authorName"
+                   name="fullName"
+                   placeholder="Enter your full name"
+                   autocomplete="name"
+                   required>
+        </div>
+
+        <div>
+            <label for="authorEmail">Email Address:</label>
+            <input type="email"
+                   id="authorEmail"
+                   name="email"
+                   placeholder="Enter your email"
+                   autocomplete="email"
+                   required>
+        </div>
+
+        <div>
+            <label for="penName">Pen Name:</label>
+            <input type="text"
+                   id="penName"
+                   name="penName"
+                   placeholder="Enter your pen name"
+                   minlength="3"
+                   required>
+        </div>
+
+        <div>
+            <label for="authorGenre">Preferred Writing Genre:</label>
+
+            <select id="authorGenre" name="genre" required>
+                <option value="">Select a genre</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="romance">Romance</option>
+                <option value="mystery">Mystery</option>
+                <option value="thriller">Thriller</option>
+                <option value="horror">Horror</option>
+                <option value="scifi">Science Fiction</option>
+                <option value="adventure">Adventure</option>
+                <option value="transmigration">Transmigration</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="authorBio">Tell Us About Yourself:</label>
+
+            <textarea id="authorBio"
+                      name="biography"
+                      rows="6"
+                      minlength="20"
+                      placeholder="Introduce yourself as a writer..."
+                      required></textarea>
+        </div>
+
+        <div>
+            <label for="storyTitle">Proposed Novel Title:</label>
+
+            <input type="text"
+                   id="storyTitle"
+                   name="storyTitle"
+                   placeholder="Enter your novel title"
+                   required>
+        </div>
+
+        <div>
+            <label for="storyDescription">Story Description:</label>
+
+            <textarea id="storyDescription"
+                      name="storyDescription"
+                      rows="6"
+                      minlength="30"
+                      placeholder="Tell us what your novel is about..."
+                      required></textarea>
+        </div>
+
+        <div class="agreement-section">
+
+            <input type="checkbox"
+                   id="authorAgreement"
+                   name="agreement"
+                   required>
+
+            <label for="authorAgreement">
+                I confirm that the information provided
+                is accurate and that I have the rights
+                to submit my proposed story.
+            </label>
+
+        </div>
+
+        <div>
+            <button type="submit">Submit Application</button>
+        </div>
+
+    </form>
+
+    <p id="authorMessage" role="status"></p>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h2>About Astereads</h2>
+            <p>
+                This website is an independent project made by
+                3 people from a certain green and gold school.
+                This website is for people who like to read novels
+                and would like to check out novels made by
+                anonymous authors across different parts
+                of the world.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h2>Contact Us</h2>
+            <p>
+                <a href="mailto:Astereads@gmail.com">
+                    Astereads@gmail.com
+                </a>
+            </p>
+            </div>
+
+        <div class="footer-section">
+            <h2>Customer Service</h2>
+            <p>
+                Have questions, suggestions, or concerns?
+                Contact our team!
+            </p>
+            <a href="mailto:Astereads@gmail.com?subject=Astereads%20Customer%20Concern"
+               class="customer-button">
+                Tell Us Your Concern!
+            </a>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
